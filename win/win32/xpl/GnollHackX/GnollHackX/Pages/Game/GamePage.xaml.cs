@@ -6067,6 +6067,9 @@ namespace GnollHackX.Pages.Game
 
                 if (Interlocked.Increment(ref _mainFPSCounterValue) == long.MaxValue)
                     Interlocked.Exchange(ref _mainFPSCounterValue, 0L);
+#if GNH_MAUI && ANDROID
+                GHAutoBenchmark.OnMapPaint();
+#endif
             }
             catch (Exception ex)
             {

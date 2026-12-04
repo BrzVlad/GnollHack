@@ -47,6 +47,19 @@ public class MainActivity : MauiAppCompatActivity
 
         CreateSaveGameNotificationChannel();
 
+        if (GHAutoBenchmark.IsRequested(Intent))
+        {
+            RequestedOrientation = ScreenOrientation.Landscape;
+            Window?.AddFlags(WindowManagerFlags.KeepScreenOn);
+            /* Allows unattended runs on a locked device */
+            if (OperatingSystem.IsAndroidVersionAtLeast(27))
+            {
+                SetShowWhenLocked(true);
+                SetTurnScreenOn(true);
+            }
+            GHAutoBenchmark.MaybeSchedule(this, Intent);
+        }
+
 #if SENTRY
         // WORKAROUND(WA-SENTRY-0010): Sentry's Android ANR events omit the ApplicationExitInfo description
         AndroidExitInfoReporter.StartReporting(this);
